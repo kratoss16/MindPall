@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+@layer base {
+  :root {
+    /* Calming therapeutic palette - Soft blues & neutrals */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Soft Blue primary - Trust & Calm */
+    --primary: 210 60% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light neutral secondary */
+    --secondary: 210 15% 96%;
+    --secondary-foreground: 215 25% 30%;
+
+    --muted: 210 10% 94%;
+    --muted-foreground: 215 15% 50%;
+
+    /* Soft Green accent - Healing & Balance */
+    --accent: 145 45% 92%;
+    --accent-foreground: 145 40% 25%;
+
+    /* Soft Amber for warnings - Non-alarming */
+    --destructive: 38 90% 55%;
+    --destructive-foreground: 38 80% 20%;
+
+    --border: 210 15% 90%;
+    --input: 210 15% 90%;
+    --ring: 210 60% 55%;
+
+    --radius: 1rem;
+
+    /* Custom therapeutic colors */
+    --blue: 210 60% 55%;
+    --blue-light: 210 70% 95%;
+    --blue-dark: 210 65% 45%;
+    --green: 145 45% 50%;
+    --green-light: 145 50% 92%;
+    --green-dark: 145 50% 35%;
+    --amber: 38 90% 60%;
+    --amber-light: 38 80% 92%;
+    --slate: 215 20% 65%;
+    --slate-light: 210 20% 96%;
+    --slate-dark: 215 25% 27%;
+
+    /* Chat-specific colors */
+    --chat-bg: 210 15% 96%;
+    --bot-bubble: 210 70% 95%;
+    --user-bubble: 210 15% 92%;
+
+    /* Gradients - Subtle and calming */
+    --gradient-calm: linear-gradient(
+      135deg,
+      hsl(210 60% 55%),
+      hsl(195 55% 50%)
+    );
+    --gradient-success: linear-gradient(
+      135deg,
+      hsl(145 45% 50%),
+      hsl(160 50% 45%)
+    );
+    --gradient-background: linear-gradient(
+      180deg,
+      hsl(210 20% 98%),
+      hsl(210 15% 96%)
+    );
+
+    /* Shadows - Soft and non-harsh */
+    --shadow-soft: 0 4px 20px -4px hsl(210 60% 55% / 0.12);
+    --shadow-card: 0 8px 30px -8px hsl(215 25% 27% / 0.08);
+    --shadow-float: 0 12px 40px -12px hsl(210 60% 55% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 210 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 96%;
+    --sidebar-accent-foreground: 215 25% 27%;
+    --sidebar-border: 210 15% 90%;
+    --sidebar-ring: 210 60% 55%;
+  }
+
+  .dark {
+    --background: 215 30% 10%;
+    --foreground: 210 20% 92%;
+
+    --card: 215 28% 13%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 215 28% 13%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 210 55% 55%;
+    --primary-foreground: 215 30% 10%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 88%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 145 35% 25%;
+    --accent-foreground: 145 45% 85%;
+
+    --destructive: 38 70% 45%;
+    --destructive-foreground: 38 80% 95%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 210 55% 55%;
+
+    --blue: 210 55% 55%;
+    --blue-light: 210 40% 25%;
+    --blue-dark: 210 50% 70%;
+    --green: 145 40% 45%;
+    --green-light: 145 30% 22%;
+    --green-dark: 145 45% 65%;
+    --amber: 38 70% 50%;
+    --amber-light: 38 50% 22%;
+    --slate: 215 20% 55%;
+    --slate-light: 215 25% 18%;
+    --slate-dark: 210 20% 85%;
+
+    --chat-bg: 215 28% 12%;
+    --bot-bubble: 210 40% 22%;
+    --user-bubble: 215 25% 20%;
+
+    --gradient-calm: linear-gradient(
+      135deg,
+      hsl(210 55% 45%),
+      hsl(195 50% 40%)
+    );
+    --gradient-success: linear-gradient(
+      135deg,
+      hsl(145 40% 40%),
+      hsl(160 45% 35%)
+    );
+    --gradient-background: linear-gradient(
+      180deg,
+      hsl(215 30% 10%),
+      hsl(215 28% 12%)
+    );
+
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
+    --shadow-float: 0 12px 40px -12px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-family: "Nunito", sans-serif;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Quicksand", sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Breathing animation for calm effect */
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.5;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out forwards;
+  }
+
+  .typing-dot {
+    animation: typing-dot 1.4s ease-in-out infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: var(--gradient-calm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass effect */
+  .glass {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-calm::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-calm::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  .scrollbar-calm::-webkit-scrollbar-thumb {
+    background: hsl(var(--blue));
+    border-radius: 3px;
+  }
+
+  .scrollbar-calm::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--blue-dark));
+  }
+}
